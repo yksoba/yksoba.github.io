@@ -1,13 +1,15 @@
-import React, {ReactNode} from "react";
-import {MainGallery} from "../components/content/gallery";
-import {Divider2, Flex, FlexCol} from "../components/styled";
-import {Box, Link, Theme, Typography, useMediaQuery} from "@mui/material";
-import {StaticImage} from "gatsby-plugin-image";
+import React, { ReactNode } from "react";
+import { MainGallery } from "../components/content/gallery";
+import { Divider2, Flex, FlexCol } from "../components/styled";
+import { Box, Link, Theme, Typography, useMediaQuery } from "@mui/material";
+import { StaticImage } from "gatsby-plugin-image";
+import Icon from "@mdi/react";
+import { telegramSvgPath } from "../components/svgpaths";
 
 const Home = () => {
   const isXS = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   return (
-    <FlexCol sx={{alignItems: "center", gap: 1}}>
+    <Flex col sx={{ alignItems: "center", gap: 1 }}>
       {/* {isXS && (
         <StaticImage
           src="../static/conventions/ac26-promo-4x3.jpg"
@@ -24,6 +26,17 @@ const Home = () => {
           </Flex>
         </Flex>
       )} */}
+      <Link href="//t.me/yksobaart" sx={{ color: "#FFF", width: "100%" }} target="_blank" rel="noopener noreferrer">
+        <Flex col bgcolor="#239fdb" width="100%" justifyContent="center" alignItems="center" sx={{ py: 2, px: 1, gap: 1 }}>
+          <Flex sx={{ gap: 1, alignItems: "center", textTransform: "uppercase", fontWeight: "bold" }}>
+            <Icon path={telegramSvgPath} title="Telegram" color="#FFF" size="30px" />
+            @yksobaart
+          </Flex>
+          <Flex textAlign="center">
+            Join the Telegram channel for updates on new art, merch, and commissions!
+          </Flex>
+        </Flex>
+      </Link>
       <Typography variant="h3">FEATURED MERCH</Typography>
       <Flex>
         <ProductPreview
@@ -50,7 +63,7 @@ const Home = () => {
       <Divider2 />
       <Typography variant="h3">GALLERY</Typography>
       <MainGallery />
-    </FlexCol>
+    </Flex>
   );
 };
 
